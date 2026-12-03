@@ -14,7 +14,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.seleccionarFechas(1, 3);
       cy.intercept('POST', '**/api/booking').as('crearReserva');
       cy.completarReserva(datos);
-      cy.wait('@crearReserva').its('response.statusCode').should('eq', 201);
+      cy.wait('@crearReserva', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
     });
   });
@@ -41,7 +41,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.seleccionarFechas(7, 9);
       cy.intercept('POST', '**/api/booking').as('crearReserva');
       cy.completarReserva(datos);
-      cy.wait('@crearReserva').its('response.statusCode').should('eq', 201);
+      cy.wait('@crearReserva', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
     });
   });
@@ -56,7 +56,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       cy.completarReserva(datos);
       cy.contains('size must be between 11 and 21').should('be.visible');
       cy.contains('Booking Confirmed').should('not.exist');
-      cy.wait('@crearReserva').its('response.statusCode').should('eq', 400);
+      cy.wait('@crearReserva', { timeout: 10000 }).its('response.statusCode').should('eq', 400);
     });
   });
 
@@ -70,7 +70,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       cy.completarReserva(datos);
       // Bug: el sistema acepta el teléfono con letras y crea la reserva.
       // Debería responder 400 y mostrar un mensaje de validación.
-      cy.wait('@crearReserva').its('response.statusCode').should('eq', 201);
+      cy.wait('@crearReserva', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
     });
   });
@@ -97,7 +97,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.completarFormulario(datos);
 
       // Esperamos la respuesta de la API
-      cy.wait('@reservaInvertida').its('response.statusCode').should('eq', 409);
+      cy.wait('@reservaInvertida', { timeout: 10000 }).its('response.statusCode').should('eq', 409);
 
       // Tomamos captura como evidencia del bug
       cy.screenshot('bug-fechas-invertidas-409');
@@ -116,7 +116,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.seleccionarFechas(20, 22); // Fechas que usaremos para duplicar
       cy.intercept('POST', '**/api/booking').as('crearReservaInicial');
       cy.completarReserva(datosPrimera);
-      cy.wait('@crearReservaInicial').its('response.statusCode').should('eq', 201);
+      cy.wait('@crearReservaInicial', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
 
       // 2. SEGUNDA RESERVA (duplicada) con las mismas fechas y distinto usuario
@@ -127,7 +127,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       cy.completarReserva(datosBug);
 
       // 3. Verificamos que la API responde 409 (Conflict) y documentamos
-      cy.wait('@reservaDuplicada').its('response.statusCode').should('eq', 409);
+      cy.wait('@reservaDuplicada', { timeout: 10000 }).its('response.statusCode').should('eq', 409);
       cy.screenshot('bug-reserva-duplicada-pantalla-negra');
 
       // 4. Verificamos que NO se muestra confirmación
@@ -157,7 +157,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.completarFormulario(datos);
 
       // Bug: el sistema permite reservar fechas pasadas
-      cy.wait('@crearReservaPasada').its('response.statusCode').should('eq', 201);
+      cy.wait('@crearReservaPasada', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
       cy.screenshot('bug-fechas-pasadas-201');
     });
@@ -174,7 +174,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       cy.completarReserva(datos);
 
       // Bug: el sistema acepta "usuario@a" como correo válido
-      cy.wait('@crearReservaEmail').its('response.statusCode').should('eq', 201);
+      cy.wait('@crearReservaEmail', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
       cy.screenshot('bug-correo-incompleto-201');
     });

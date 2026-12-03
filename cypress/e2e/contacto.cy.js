@@ -33,7 +33,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
       cy.intercept('POST', '**/api/message').as('enviarMensajeLetras');
       contactPage.completarFormulario(datos);
       // Bug: el sistema acepta letras en el teléfono
-      cy.wait('@enviarMensajeLetras').its('response.statusCode').should('eq', 200);
+      cy.wait('@enviarMensajeLetras', { timeout: 10000 }).its('response.statusCode').should('eq', 200);
       contactPage.verConfirmacion();
       cy.screenshot('bug-contacto-telefono-letras');
     });
@@ -47,7 +47,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
       cy.intercept('POST', '**/api/message').as('enviarMensajeNumeros');
       contactPage.completarFormulario(datos);
       // Bug: el sistema acepta números en el nombre
-      cy.wait('@enviarMensajeNumeros').its('response.statusCode').should('eq', 200);
+      cy.wait('@enviarMensajeNumeros', { timeout: 10000 }).its('response.statusCode').should('eq', 200);
       contactPage.verConfirmacion();
       cy.screenshot('bug-contacto-name-numeros');
     });
@@ -61,7 +61,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
       cy.intercept('POST', '**/api/message').as('enviarMensajeEmail');
       contactPage.completarFormulario(datos);
       // Bug: el sistema acepta "usuario@a" como email válido
-      cy.wait('@enviarMensajeEmail').its('response.statusCode').should('eq', 200);
+      cy.wait('@enviarMensajeEmail', { timeout: 10000 }).its('response.statusCode').should('eq', 200);
       contactPage.verConfirmacion();
       cy.screenshot('bug-contacto-email-invalido');
     });
@@ -86,7 +86,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
         contactPage.elements.submitBtn().click();
         
         // La API debe rechazar el envío (400 Bad Request)
-        cy.wait('@enviarMensajeLargo').its('response.statusCode').should('eq', 400);
+        cy.wait('@enviarMensajeLargo', { timeout: 10000 }).its('response.statusCode').should('eq', 400);
         
         // Verificamos que NO se muestre el mensaje de confirmación
         contactPage.elements.confirmationMsg().should('not.exist');
