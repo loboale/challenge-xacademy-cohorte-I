@@ -17,7 +17,7 @@ Cypress.Commands.add('seleccionarFecha', (diasInicio = 1, diasFin = 3) => {
 Cypress.Commands.add('flujoReservaExitosa', (diasInicio, diasFin, datos) => {
   reservationPage.visit();
   reservationPage.seleccionarFechas(diasInicio, diasFin);
-  cy.intercept('POST', '**/api/booking').as('crearReserva');
+  cy.intercept('POST', '**/booking*').as('crearReserva');
   cy.completarReserva(datos);
   cy.wait('@crearReserva').its('response.statusCode').should('eq', 201);
   reservationPage.verConfirmacionReserva();

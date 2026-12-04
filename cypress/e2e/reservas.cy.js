@@ -12,7 +12,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.visit();
       cy.get('.card').should('have.length.at.least', 1); // Verifica habitaciones visibles
       reservationPage.seleccionarFechas(1, 3);
-      cy.intercept('POST', '**/api/booking').as('crearReserva');
+      cy.intercept('POST', '**/booking*').as('crearReserva');
       cy.completarReserva(datos);
       cy.wait('@crearReserva', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
@@ -39,7 +39,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       const datos = reservas.invitadoBorde;
       reservationPage.visit();
       reservationPage.seleccionarFechas(7, 9);
-      cy.intercept('POST', '**/api/booking').as('crearReserva');
+      cy.intercept('POST', '**/booking*').as('crearReserva');
       cy.completarReserva(datos);
       cy.wait('@crearReserva', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
@@ -52,7 +52,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       const datos = reservas.invitadoTelefono10;
       reservationPage.visit();
       reservationPage.seleccionarFechas(16, 18);
-      cy.intercept('POST', '**/api/booking').as('crearReserva');
+      cy.intercept('POST', '**/booking*').as('crearReserva');
       cy.completarReserva(datos);
       cy.contains('size must be between 11 and 21').should('be.visible');
       cy.contains('Booking Confirmed').should('not.exist');
@@ -66,7 +66,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       const datos = reservas.invitadoTelefonoLetras;
       reservationPage.visit();
       reservationPage.seleccionarFechas(10, 12);
-      cy.intercept('POST', '**/api/booking').as('crearReserva');
+      cy.intercept('POST', '**/booking*').as('crearReserva');
       cy.completarReserva(datos);
       // Bug: el sistema acepta el teléfono con letras y crea la reserva.
       // Debería responder 400 y mostrar un mensaje de validación.
@@ -89,7 +89,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.elements.checkinInput().clear().type(checkinValido);
       reservationPage.elements.checkoutInput().clear().type(checkoutInvalido);
 
-      cy.intercept('POST', '**/api/booking').as('reservaInvertida');
+      cy.intercept('POST', '**/booking*').as('reservaInvertida');
 
       reservationPage.buscarDisponibilidad();
       reservationPage.seleccionarPrimeraHabitacion();
@@ -114,7 +114,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       const datosPrimera = reservas.invitadoBugPantallaNegra;
       reservationPage.visit();
       reservationPage.seleccionarFechas(20, 22); // Fechas que usaremos para duplicar
-      cy.intercept('POST', '**/api/booking').as('crearReservaInicial');
+      cy.intercept('POST', '**/booking*').as('crearReservaInicial');
       cy.completarReserva(datosPrimera);
       cy.wait('@crearReservaInicial', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
       reservationPage.verConfirmacionReserva();
@@ -123,7 +123,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       const datosBug = reservas.invitadoValido;
       reservationPage.visit();
       reservationPage.seleccionarFechas(20, 22);
-      cy.intercept('POST', '**/api/booking').as('reservaDuplicada');
+      cy.intercept('POST', '**/booking*').as('reservaDuplicada');
       cy.completarReserva(datosBug);
 
       // 3. Verificamos que la API responde 409 (Conflict) y documentamos
@@ -149,7 +149,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       reservationPage.elements.checkinInput().clear().type(checkinPasado);
       reservationPage.elements.checkoutInput().clear().type(checkoutPasado);
 
-      cy.intercept('POST', '**/api/booking').as('crearReservaPasada');
+      cy.intercept('POST', '**/booking*').as('crearReservaPasada');
 
       reservationPage.buscarDisponibilidad();
       reservationPage.seleccionarPrimeraHabitacion();
@@ -170,7 +170,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
 
       reservationPage.visit();
       reservationPage.seleccionarFechas(23, 25);
-      cy.intercept('POST', '**/api/booking').as('crearReservaEmail');
+      cy.intercept('POST', '**/booking*').as('crearReservaEmail');
       cy.completarReserva(datos);
 
       // Bug: el sistema acepta "usuario@a" como correo válido

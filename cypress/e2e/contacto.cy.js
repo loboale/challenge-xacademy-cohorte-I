@@ -30,7 +30,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
     cy.fixture('contacto').then((contacto) => {
       const datos = contacto.contactoTelefonoLetras;
       contactPage.visit();
-      cy.intercept('POST', '**/api/message').as('enviarMensajeLetras');
+      cy.intercept('POST', '**/message*').as('enviarMensajeLetras');
       contactPage.completarFormulario(datos);
       // Bug: el sistema acepta letras en el teléfono
       cy.wait('@enviarMensajeLetras', { timeout: 10000 }).its('response.statusCode').should('eq', 200);
@@ -44,7 +44,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
     cy.fixture('contacto').then((contacto) => {
       const datos = contacto.contactoNombreNumeros;
       contactPage.visit();
-      cy.intercept('POST', '**/api/message').as('enviarMensajeNumeros');
+      cy.intercept('POST', '**/message*').as('enviarMensajeNumeros');
       contactPage.completarFormulario(datos);
       // Bug: el sistema acepta números en el nombre
       cy.wait('@enviarMensajeNumeros', { timeout: 10000 }).its('response.statusCode').should('eq', 200);
@@ -58,7 +58,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
     cy.fixture('contacto').then((contacto) => {
       const datos = contacto.contactoEmailInvalido;
       contactPage.visit();
-      cy.intercept('POST', '**/api/message').as('enviarMensajeEmail');
+      cy.intercept('POST', '**/message*').as('enviarMensajeEmail');
       contactPage.completarFormulario(datos);
       // Bug: el sistema acepta "usuario@a" como email válido
       cy.wait('@enviarMensajeEmail', { timeout: 10000 }).its('response.statusCode').should('eq', 200);
@@ -75,7 +75,7 @@ describe('Módulo de Contacto - Shady Meadows', () => {
         const mensajeLargo = 'A'.repeat(2001);
         
         contactPage.visit();
-        cy.intercept('POST', '**/api/message').as('enviarMensajeLargo');
+        cy.intercept('POST', '**/message*').as('enviarMensajeLargo');
         
         // Completamos el formulario con el mensaje largo
         contactPage.elements.nameInput().type(datos.name);
