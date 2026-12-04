@@ -32,7 +32,7 @@ class AdminPage {
     //cy.url().should('include', '/admin/rooms');
     
     // Opcional: validar que se ve un elemento clave de la página de Rooms
-    cy.get('.navbar').contains('Rooms').should('be.visible');
+    cy.get('.mr-auto > :nth-child(1) > .nav-link').contains('Rooms').should('be.visible');
   }
 
   verificarLoginFallido() {

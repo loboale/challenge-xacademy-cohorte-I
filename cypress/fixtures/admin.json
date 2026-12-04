@@ -17,9 +17,15 @@
     "roomNumber": "101",
     "type": "Double",
     "price": "150",
-    "wifi": false
+    "wifi": true
   },
     "nuevoTelefono": {
     "phone": "1234567890"
+  },
+    "nuevaHabitacionDuplicada": {
+    "roomNumber": "105",
+    "type": "Single",
+    "price": "99",
+    "wifi": true
   }
 }

@@ -63,7 +63,7 @@ describe('Módulo de Administración - Shady Meadows', () => {
       cy.loginAdmin(datosAdmin.username, datosAdmin.password);
       
       // 2. Interceptar la API ANTES de crear la duplicada
-      cy.intercept('POST', '**/api/room').as('crearDuplicada');
+      cy.intercept('POST', '**/room*').as('crearDuplicada');
       
       // 3. Intentar crear una habitación con número EXISTENTE (101)
       adminPage.crearHabitacion(datosDuplicada);
@@ -93,7 +93,7 @@ describe('Módulo de Administración - Shady Meadows', () => {
       }
       
       // 3. Interceptar la API
-      cy.intercept('POST', '**/api/room').as('crearIncompleta');
+      cy.intercept('POST', '**/room*').as('crearIncompleta');
       
       // 4. Hacer clic en Create
       cy.get('#createRoom').click();
@@ -122,7 +122,7 @@ describe('Módulo de Administración - Shady Meadows', () => {
       adminPage.irABranding();
       
       // 3. Intentar cambiar el teléfono
-      cy.intercept('PUT', '**/api/branding').as('updateBranding');
+      cy.intercept('PUT', '**/branding*').as('updateBranding');
       adminPage.cambiarTelefono(nuevoTelefono);
       
       // 4. Verificar el error
