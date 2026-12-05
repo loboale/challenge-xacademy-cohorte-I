@@ -33,7 +33,7 @@ class ReservationPage {
   }
 
   // Seleccionar fechas en el buscador
-  seleccionarFechas(diasInicio = 1, diasFin = 3) {
+  seleccionarFechas(diasInicio = 21, diasFin = 23) {
     const hoy = new Date();
     const checkin = new Date(hoy);
     checkin.setDate(hoy.getDate() + diasInicio);
