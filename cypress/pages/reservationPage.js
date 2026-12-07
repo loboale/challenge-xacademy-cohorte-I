@@ -12,7 +12,7 @@ class ReservationPage {
     
     // Usamos un selector más abarcativo porque la app no tiene data-test.
     // Buscamos el texto 'Book now' dentro del contenedor de habitaciones.
-    firstRoomBookBtn: () => cy.get('#rooms > .container > .row').contains('Book now'),
+    firstRoomBookBtn: () => cy.get(':nth-child(1) > .card > .card-footer > .btn').contains('Book now'),
 
     // Formulario de reserva
     reserveNowBtn: () => cy.contains('button', 'Reserve Now'),
@@ -53,7 +53,7 @@ class ReservationPage {
 
   // Interceptar y esperar la carga de habitaciones
   esperarCargaHabitaciones() {
-    cy.intercept('GET', '**/api/room?*').as('cargarHabitaciones');
+    cy.intercept('GET', '**/room*').as('cargarHabitaciones');
     this.elements.checkAvailabilityBtn().click();
     cy.wait('@cargarHabitaciones');
   }
