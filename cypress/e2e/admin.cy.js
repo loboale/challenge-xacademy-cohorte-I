@@ -7,13 +7,18 @@ describe('Módulo de Administración - Shady Meadows', () => {
 
   // TC-Adm-01: Login exitoso con credenciales válidas
   it('TC-Adm-01: Login exitoso como administrador', () => {
-    cy.fixture('admin').then((admin) => {
-      const datos = admin.adminValido;
-      cy.loginAdmin(datos.username, datos.password);
+    //cy.fixture('admin').then((admin) => {
+    //  const datos = admin.adminValido;
+    //  cy.loginAdmin(Cypress.env('username'), Cypress.env('password'));
       
       // Validación adicional: la URL debería ser /admin
-      cy.url().should('include', '/admin');
-    });
+    //  cy.url().should('include', '/admin');
+    //});
+
+    cy.loginAdmin();
+    // Validación adicional: la URL debería ser /admin
+    cy.url().should('include', '/admin');
+
   });
 
   // TC-Adm-02: Intento fallido de login con contraseña incorrecta
@@ -42,7 +47,8 @@ describe('Módulo de Administración - Shady Meadows', () => {
       const datosHabitacion = admin.nuevaHabitacion;
       
       // 1. Login exitoso
-      cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      //cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      cy.loginAdmin();
       
       // 2. Crear la habitación
       adminPage.navegarACrearHabitacion();
@@ -60,7 +66,8 @@ describe('Módulo de Administración - Shady Meadows', () => {
       const datosDuplicada = admin.habitacionDuplicada; // Usa el número 101
       
       // 1. Login exitoso
-      cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      //cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      cy.loginAdmin();
       
       // 2. Interceptar la API ANTES de crear la duplicada
       cy.intercept('POST', '**/room*').as('crearDuplicada');
@@ -82,7 +89,8 @@ describe('Módulo de Administración - Shady Meadows', () => {
       const datosAdmin = admin.adminValido;
       
       // 1. Login exitoso
-      cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      //cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      cy.loginAdmin();
       
       // 2. Llenar el formulario pero DEJAR EL PRECIO VACÍO
       cy.get('[data-testid="roomName"]').type('999');
@@ -116,7 +124,8 @@ describe('Módulo de Administración - Shady Meadows', () => {
       const nuevoTelefono = admin.nuevoTelefono.phone;
       
       // 1. Login exitoso
-      cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      //cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      cy.loginAdmin();
       
       // 2. Ir a la sección de Branding
       adminPage.irABranding();
@@ -139,7 +148,8 @@ describe('Módulo de Administración - Shady Meadows', () => {
       const datosAdmin = admin.adminValido;
       
       // 1. Login exitoso
-      cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      //cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      cy.loginAdmin();
       
       // 2. Ir a la sección de Mensajes
       adminPage.irAMensajes();
@@ -170,7 +180,8 @@ describe('Módulo de Administración - Shady Meadows', () => {
       const datosAdmin = admin.adminValido;
       
       // 1. Login exitoso
-      cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      //cy.loginAdmin(datosAdmin.username, datosAdmin.password);
+      cy.loginAdmin();
       
       // 2. Ir a la sección de Report
       adminPage.irAReport();

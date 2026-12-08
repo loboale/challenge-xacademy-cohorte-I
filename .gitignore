@@ -12,3 +12,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Credenciales Shady Meadows B&B
+cypress.env.json
