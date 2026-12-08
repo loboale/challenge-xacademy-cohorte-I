@@ -10,4 +10,8 @@ module.exports = defineConfig({
     defaultCommandTimeout: 10000, // Aumenta a 10 segundos
     requestTimeout: 10000, // Para las llamadas a la API
   },
+  env: {
+    username: process.env.CYPRESS_USERNAME,
+    password: process.env.CYPRESS_PASSWORD
+  }
 });
