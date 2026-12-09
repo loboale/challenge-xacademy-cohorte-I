@@ -2,14 +2,27 @@ const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
   allowCypressEnv: false,
+  
+  // 1. Agregamos el reporter y sus opciones
+  reporter: 'cypress-mochawesome-reporter',
+  reporterOptions: {
+    charts: true,
+    reportPageTitle: 'Reporte QA - Challenge XAcademy',
+    embeddedScreenshots: true,
+    inlineAssets: true,
+    saveAllAttempts: false,
+  },
+
   e2e: {
     baseUrl: 'https://automationintesting.online',
     setupNodeEvents(on, config) {
-      // implement node event listeners here
+      // 2. Registramos el plugin acá adentro
+      require('cypress-mochawesome-reporter/plugin')(on);
     },
-    defaultCommandTimeout: 10000, // Aumenta a 10 segundos
-    requestTimeout: 10000, // Para las llamadas a la API
+    defaultCommandTimeout: 10000,
+    requestTimeout: 10000,
   },
+  
   env: {
     username: process.env.CYPRESS_USERNAME,
     password: process.env.CYPRESS_PASSWORD

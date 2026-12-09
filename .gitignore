@@ -12,5 +12,9 @@ Thumbs.db
 
 # Logs
 *.log
+
 # Claves ocultas
 cypress.env.json
+
+# Carpeta de Reportes
+cypress/reports/
