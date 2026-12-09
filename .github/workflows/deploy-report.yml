@@ -1,0 +1,45 @@
+name: Deploy Cypress Report to GitHub Pages
+
+on:
+  workflow_run:
+    workflows: ["CI - Cypress QA Tests"] # Nombre exacto de tu workflow principal
+    types:
+      - completed
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Solo corre si el workflow de tests terminó (sin importar si falló o pasó)
+    if: ${{ github.event.workflow_run.conclusion != 'cancelled' }}
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar pruebas de Cypress (para generar reporte)
+        uses: cypress-io/github-action@v6
+        with:
+          browser: electron
+          # Le decimos que no falle el workflow aunque fallen tests, queremos el reporte
+          continue-on-error: true 
+        env:
+          CYPRESS_USERNAME: ${{ secrets.CYPRESS_USERNAME }}
+          CYPRESS_PASSWORD: ${{ secrets.CYPRESS_PASSWORD }}
+
+      - name: Desplegar en GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./cypress/reports/html # Carpeta donde Mochawesome deja el HTML
