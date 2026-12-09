@@ -2,6 +2,10 @@
 
 [![CI - Cypress QA Tests](https://github.com/loboale/challenge-xacademy-cohorte-I/actions/workflows/test_qa.yaml/badge.svg)](https://github.com/loboale/challenge-xacademy-cohorte-I/actions/workflows/test_qa.yaml)
 
+## 📊 Reporte de Pruebas en Vivo
+Puedes ver el reporte de los últimos resultados de las pruebas aquí: [Ver Reporte de Cypress](https://loboale.github.io/challenge-xacademy-cohorte-I/)
+
+
 Proyecto de automatización de pruebas para el challenge final de **QA Automation - XAcademy 2026 (Cohorte I)**.
 
 **Autor:** Alexis Aragón Rodriguez  
