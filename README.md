@@ -5,7 +5,6 @@
 ## 📊 Reporte de Pruebas en Vivo
 Puedes ver el reporte de los últimos resultados de las pruebas aquí: [Ver Reporte de Cypress](https://loboale.github.io/challenge-xacademy-cohorte-I/)
 
-
 Proyecto de automatización de pruebas para el challenge final de **QA Automation - XAcademy 2026 (Cohorte I)**.
 
 **Autor:** Alexis Aragón Rodriguez  
@@ -17,19 +16,28 @@ Automatización de pruebas funcionales, de validación y de API para el sistema 
 
 El objetivo es demostrar habilidades de testing automation real, incluyendo detección y documentación de bugs, validación de respuestas de API, y organización profesional de casos de prueba.
 
+## 🧪 Estrategia de Pruebas (Testing Strategy)
+
+Este proyecto implementa una arquitectura de pruebas híbrida para garantizar velocidad, estabilidad y cobertura real:
+
+- **`reservas-mock.cy.js` (UI con Mocks):** Se ejecuta en cada Push (CI/CD). Utiliza `cy.intercept` para simular las respuestas de la API (`201`, `400`, `409`). Esto garantiza que la suite sea ultrarrápida, determinística y no dependa de la disponibilidad de la página pública externa.
+- **`reservas-real.cy.js` (Integración Real):** Pruebas E2E reales que validan la comunicación con la API pública. Al depender de un servidor externo compartido, se recomiendan para ejecuciones programadas o validaciones manuales previas a un release.
+
 ## 🗂️ Estructura del Proyecto
 
 ```text
 challenge-xacademy-cohorte-I/
 ├── cypress/
 │   ├── e2e/                    # Especificaciones de prueba (specs)
-│   │   ├── reservas.cy.js      # Módulo de Reservas
+│   │   ├── reservas-mock.cy.js # Reservas (Mocked - CI)
+│   │   ├── reservas-real.cy.js # Reservas (Integración Real)
 │   │   ├── contacto.cy.js      # Módulo de Contacto
 │   │   └── admin.cy.js         # Módulo de Administración
 │   ├── fixtures/               # Datos de prueba en JSON
 │   ├── pages/                  # Page Object Models
 │   ├── commands/               # Custom Commands de Cypress
 │   └── support/                # Configuración y manejo de errores
+├── .github/workflows/          # Pipelines de CI/CD y GitHub Pages
 ├── .gitignore
 ├── README.md
 └── package.json
@@ -37,7 +45,7 @@ challenge-xacademy-cohorte-I/
 
 ## 🧪 Módulos y Tests Automatizados
 
-### 📅 Módulo de Reservas (`reservas.cy.js`)
+### 📅 Módulo de Reservas (`Mocks para CI: reservas-mock.cy.js`)
 | ID | Descripción | Tipo |
 |----|-------------|------|
 | TC-Res-01 | Reserva exitosa con datos válidos | Happy Path |
@@ -49,6 +57,12 @@ challenge-xacademy-cohorte-I/
 | TC-Res-07 | Fechas invertidas provocan error 409 y pantalla negra | Bug Documentado |
 | TC-Res-08 | Teléfono con caracteres alfabéticos (bug - API responde 201) | Bug Documentado |
 | TC-Res-09 | Reserva duplicada (bug - API responde 409) | Bug Documentado |
+
+### 📅 Módulo de Reservas (`Integración: reservas-real.cy.js`)
+| ID | Descripción | Tipo |
+|----|-------------|------|
+| TC-Res-01 | Reserva exitosa con datos válidos | Happy Path |
+| TC-Res-02 | Formulario vacío muestra errores de validación | Validación |
 
 ### 📧 Módulo de Contacto (`contacto.cy.js`)
 | ID | Descripción | Tipo |
@@ -88,16 +102,16 @@ Todos los bugs encontrados durante las pruebas exploratorias y automatizadas est
 ## 🚀 Cómo Ejecutar
 
 1. Clonar el repositorio:
-   \`\`\`bash
+   ```bash
    git clone https://github.com/loboale/challenge-xacademy-cohorte-I.git
-   \`\`\`
+   ```
 2. Instalar dependencias:
-   \`\`\`bash
+   ```bash
    npm install
-   \`\`\`
+   ```
 3. Ejecutar Cypress:
-   \`\`\`bash
+   ```bash
    npx cypress open
-   \`\`\`
+   ```
 
    
