@@ -14,6 +14,7 @@ class RoomApi {
       method: 'POST',
       url: `${baseUrl}/booking`,
       body: bookingData,
+      failOnStatusCode: false, 
     });
   }
 }
