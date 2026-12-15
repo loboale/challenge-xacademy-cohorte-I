@@ -11,7 +11,7 @@ describe('Módulo de Reservas - Shady Meadows', () => {
       const datos = reservas.invitadoValido;
       reservationPage.visit();
       cy.get('.card').should('have.length.at.least', 1); // Verifica habitaciones visibles
-      reservationPage.seleccionarFechas(21, 23);
+      reservationPage.seleccionarFechas(27, 28);
       cy.intercept('POST', '**/booking*').as('crearReserva');
       cy.completarReserva(datos);
       cy.wait('@crearReserva', { timeout: 10000 }).its('response.statusCode').should('eq', 201);
